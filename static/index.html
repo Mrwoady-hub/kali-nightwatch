@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kali Nightwatch</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grid"></div>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">local machine view only</p>
+        <h1>Kali Nightwatch</h1>
+        <p class="lede">
+          A tiny localhost dashboard for tonight: interfaces, neighbors, routes,
+          and listening sockets without shipping your data anywhere.
+        </p>
+        <div class="hero-bar">
+          <div class="hero-stat">
+            <span>Host</span>
+            <strong id="host-name">...</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Last capture</span>
+            <strong id="captured-at">...</strong>
+          </div>
+          <label class="toggle">
+            <input id="autorefresh-toggle" type="checkbox" checked />
+            <span>Auto-refresh 5s</span>
+          </label>
+          <label class="toggle search-toggle">
+            <span>Filter</span>
+            <input id="filter-input" type="search" placeholder="ports, routes, wlan0" />
+          </label>
+          <a href="/api/snapshot.json" class="secondary" download>Export JSON</a>
+          <button id="refresh-button" class="primary">Refresh snapshot</button>
+        </div>
+      </header>
+
+      <section id="collection-banner" class="collection-banner hidden">
+        <strong id="collection-status">Partial data</strong>
+        <span id="collection-detail">Some local commands could not be read.</span>
+      </section>
+
+      <section class="overview">
+        <article class="summary-card">
+          <p class="eyebrow">threat score</p>
+          <strong id="threat-score">0</strong>
+          <span id="threat-level" class="summary-meta">low</span>
+        </article>
+        <article class="summary-card">
+          <p class="eyebrow">gateway</p>
+          <strong id="gateway">unknown</strong>
+          <span id="primary-device" class="summary-meta">device unknown</span>
+        </article>
+        <article class="summary-card">
+          <p class="eyebrow">services</p>
+          <strong id="service-count">0</strong>
+          <span id="watched-count" class="summary-meta">0 watched ports</span>
+        </article>
+        <article class="summary-card">
+          <p class="eyebrow">operator notes</p>
+          <strong id="insight-note">No insight yet</strong>
+          <span id="connected-devices" class="summary-meta">0 connected devices</span>
+        </article>
+      </section>
+
+      <section class="cards">
+        <article class="panel">
+          <div class="panel-head">
+            <p class="eyebrow">interfaces</p>
+            <span id="interface-count" class="count">0</span>
+          </div>
+          <div id="interfaces" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <p class="eyebrow">neighbors</p>
+            <span id="neighbor-count" class="count">0</span>
+          </div>
+          <div id="neighbors" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <p class="eyebrow">routes</p>
+            <span id="route-count" class="count">0</span>
+          </div>
+          <div id="routes" class="list"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <p class="eyebrow">listening sockets</p>
+            <span id="socket-count" class="count">0</span>
+          </div>
+          <div id="sockets" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <p class="eyebrow">suspicious ports</p>
+            <span id="watch-count" class="count">0</span>
+          </div>
+          <div id="watchlist" class="list"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <p class="eyebrow">recent changes</p>
+            <span id="change-count" class="count">0</span>
+          </div>
+          <div id="changes" class="list"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <p class="eyebrow">event log</p>
+            <span id="event-count" class="count">0</span>
+          </div>
+          <div id="events" class="list"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <p class="eyebrow">device status</p>
+            <span id="device-count" class="count">0</span>
+          </div>
+          <div id="devices" class="list"></div>
+        </article>
+      </section>
+
+      <p id="status" class="status">Booting local sensors.</p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

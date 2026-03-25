@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kali Nightwatch Text Mode</title>
+    <link rel="stylesheet" href="/text.css" />
+  </head>
+  <body>
+    <main class="terminal">
+      <header class="terminal-header">
+        <div>
+          <p class="prompt">nightwatch@kali:~$ text-mode --live</p>
+          <h1>Kali Nightwatch / Text</h1>
+        </div>
+        <div class="controls">
+          <label class="toggle">
+            <input id="autorefresh-toggle" type="checkbox" checked />
+            <span>auto-refresh 5s</span>
+          </label>
+          <a href="/api/snapshot.json" class="link-button" download>export json</a>
+          <button id="refresh-button">refresh</button>
+        </div>
+      </header>
+
+      <section class="meta">
+        <span>host=<strong id="host-name">...</strong></span>
+        <span>captured=<strong id="captured-at">...</strong></span>
+        <span>threat=<strong id="threat-level">...</strong></span>
+      </section>
+
+      <pre id="terminal-output" class="screen">booting sensors...</pre>
+      <p id="status" class="status">waiting for first snapshot</p>
+    </main>
+
+    <script src="/text.js"></script>
+  </body>
+</html>
