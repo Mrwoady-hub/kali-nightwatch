@@ -19,7 +19,8 @@ What it gives you:
 Quick start:
 
 ```bash
-cd /home/ghost/Labs/kali-nightwatch
+git clone https://github.com/Mrwoady-hub/kali-nightwatch.git
+cd kali-nightwatch
 ./nightwatch
 ```
 
@@ -75,5 +76,5 @@ Notes:
 - everything stays local
 - it uses only Python's standard library
 - some commands may show less data if your session lacks permission
-- recent events are persisted in `/home/ghost/Labs/kali-nightwatch/nightwatch-events.jsonl`
+- recent events are persisted in `nightwatch-events.jsonl` in the project directory
 - the event log is trimmed automatically to keep the project directory small
